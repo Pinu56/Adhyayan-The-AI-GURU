@@ -29,7 +29,8 @@ const GenerateInitialLearningPathOutputSchema = z.object({
   learningPath: z
     .string()
     .describe(
-      'A learning path tailored to the user, including specific topics and resources. Provide the learning path in markdown format. Be as concise as possible. Do not exceed 10 steps.'
+      `A learning path tailored to the user, including specific topics and resources.
+      Provide the learning path in markdown format. Be as concise as possible. Do not exceed 10 steps.`
     ),
 });
 export type GenerateInitialLearningPathOutput = z.infer<
