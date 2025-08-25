@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect, useRef } from 'react';
 import { generateLearningPathAction, type State } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -9,7 +9,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SubmitButton } from '@/components/submit-button';
 import { MarkdownRenderer } from '@/components/markdown-renderer';
-import { useEffect, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const initialState: State = {
@@ -19,7 +18,7 @@ const initialState: State = {
 };
 
 export default function AdhyayanApp() {
-  const [state, formAction] = useFormState(generateLearningPathAction, initialState);
+  const [state, formAction] = useActionState(generateLearningPathAction, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
