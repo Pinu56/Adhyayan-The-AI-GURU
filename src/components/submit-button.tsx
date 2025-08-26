@@ -5,7 +5,12 @@ import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 
-export function SubmitButton() {
+interface SubmitButtonProps {
+    idleText?: string;
+    submittingText?: string;
+}
+
+export function SubmitButton({ idleText = 'Generate Path', submittingText = 'Generating...' }: SubmitButtonProps) {
   const { pending } = useFormStatus();
 
   return (
@@ -13,10 +18,10 @@ export function SubmitButton() {
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Generating...
+          {submittingText}
         </>
       ) : (
-        'Generate Path'
+        idleText
       )}
     </Button>
   );

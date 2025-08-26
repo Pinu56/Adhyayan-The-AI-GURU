@@ -1,13 +1,20 @@
 
-import { Bot, User, MessageCircle, HelpCircle, Star, Home as HomeIcon } from 'lucide-react';
+'use client'
+
+import { Bot, User, MessageCircle, HelpCircle, Star, Home as HomeIcon, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/hooks/use-auth';
+import { signOutAction } from '@/app/auth/actions';
 
 export default function MainLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+
+  const { user, loading } = useAuth();
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-50 w-full border-b backdrop-blur-sm bg-background/80 border-border/40">
@@ -34,12 +41,30 @@ export default function MainLayout({
               Support
             </Link>
           </nav>
-          <Button asChild>
-            <Link href="/login">
-              <User className="w-4 h-4 mr-2" />
-              Login
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            {!loading && user ? (
+              <form action={signOutAction}>
+                <Button variant="ghost" type="submit">
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Logout
+                </Button>
+              </form>
+            ) : (
+              <>
+                <Button asChild>
+                  <Link href="/login">
+                    <User className="w-4 h-4 mr-2" />
+                    Login
+                  </Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href="/signup">
+                    Sign Up
+                  </Link>
+                </Button>
+              </>
+            )}
+           </div>
         </div>
       </header>
       {children}
