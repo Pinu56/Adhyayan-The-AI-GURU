@@ -1,20 +1,21 @@
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 import { Bot, User, MessageCircle, HelpCircle, Star, Home as HomeIcon } from 'lucide-react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
-export default function FeedbackPage() {
+export default function MainLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-50 w-full border-b backdrop-blur-sm bg-background/80 border-border/40">
         <div className="container flex items-center h-14 max-w-screen-2xl">
-          <a className="flex items-center gap-2 mr-6 font-headline" href="/">
+          <Link className="flex items-center gap-2 mr-6 font-headline" href="/">
             <Bot className="w-6 h-6 text-primary" />
             <span className="font-bold">Adhyayan</span>
-          </a>
+          </Link>
           <nav className="flex items-center flex-grow gap-4 text-sm lg:gap-6">
             <Link href="/" className="flex items-center gap-1 transition-colors text-muted-foreground hover:text-foreground">
                 <HomeIcon className="w-4 h-4" />
@@ -41,33 +42,14 @@ export default function FeedbackPage() {
           </Button>
         </div>
       </header>
-      <main className="flex items-center justify-center flex-1">
-        <Card className="w-full max-w-lg mx-auto">
-          <CardHeader>
-            <CardTitle className="font-headline">Submit Feedback</CardTitle>
-            <CardDescription>
-              We would love to hear your thoughts on how we can improve.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="feedback">Your Feedback</Label>
-                <Textarea
-                  id="feedback"
-                  name="feedback"
-                  placeholder="Tell us what you love or what could be better..."
-                  rows={6}
-                  required
-                />
-              </div>
-              <Button type="submit" className="w-full">
-                Submit Feedback
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      </main>
+      {children}
+      <footer className="py-6 md:px-8 md:py-0">
+        <div className="container flex flex-col items-center justify-center gap-4 py-8 md:h-24 md:flex-row">
+          <p className="text-xs leading-loose text-center text-muted-foreground md:text-left">
+            made by priyanka memeber of NANAITES
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
