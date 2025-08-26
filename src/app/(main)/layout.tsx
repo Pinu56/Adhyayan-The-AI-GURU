@@ -46,7 +46,7 @@ export default function MainLayout({
       <footer className="py-6 md:px-8 md:py-0">
         <div className="container flex flex-col items-center justify-center gap-4 py-8 md:h-24 md:flex-row">
           <p className="text-xs leading-loose text-center text-muted-foreground md:text-left">
-            made by priyanka memeber of NANAITES
+            Developed by Priyanka, a member of NANAITES
           </p>
         </div>
       </footer>
