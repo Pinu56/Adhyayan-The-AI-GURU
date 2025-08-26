@@ -9,7 +9,7 @@ import { Bot } from "lucide-react";
 export default function SupportPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-sm">
         <div className="container flex items-center h-14 max-w-screen-2xl">
           <a className="flex items-center gap-2 mr-6 font-headline" href="/">
             <Bot className="w-6 h-6 text-primary" />
@@ -50,7 +50,7 @@ export default function SupportPage() {
               </Button>
             </form>
           </CardContent>
-        </Card>
+        </card>
       </main>
     </div>
   );
